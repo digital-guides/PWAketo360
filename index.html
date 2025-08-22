@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keto Air Fryer 360° — Kit PWA</title>
+  <meta name="theme-color" content="#68B684">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root { --brand:#68B684; --accent:#FF8C42; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+           background: linear-gradient(135deg,#eafaf1,#fff); color:#0c2b1b; }
+    header { display:flex; gap:12px; align-items:center; padding:16px; }
+    .logo { width:42px;height:42px;border-radius:10px;background:var(--brand);
+             box-shadow:0 10px 25px rgba(21,120,84,.25);}
+    h1 { font-size:20px; margin:0; }
+    main { max-width:980px; margin:0 auto; padding:16px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { background:white; border:1px solid #d7efe2; border-radius:16px; padding:18px;
+             box-shadow:0 6px 18px rgba(0,0,0,.06); }
+    .card h2 { margin:0 0 8px; font-size:18px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; border:1px solid var(--brand);
+            text-decoration:none; color:#0c2b1b; background:#e9f8ef; font-weight:700; }
+    iframe { width:100%; min-height:72vh; border:0; display:none; background:white; border-radius:16px; }
+    .footer { text-align:center; font-size:12px; opacity:.7; padding:14px; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 16px; }
+    nav .btn.active { background:var(--accent); border-color:var(--accent); color:#3a2a1c; }
+    .install-tip { background:#fff6eb; border:1px dashed #ffcc99; padding:12px 14px; border-radius:10px;
+                    margin:10px 0; font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"></div>
+    <h1>Keto Air Fryer 360° — Centro de Contenidos (PWA)</h1>
+  </header>
+  <main>
+    <div class="install-tip">
+      💡 <strong>Instala esta app:</strong> en Android/Chrome toca ⋮ → <em>Añadir a pantalla de inicio</em>.
+      En iPhone (Safari), toca <em>Compartir</em> → <em>Añadir a pantalla de inicio</em>.
+    </div>
+    <nav>
+      <a class="btn" data-target="plan.html">📘 Plan 7 Días</a>
+      <a class="btn" data-target="lista.html">🛒 Lista de Compras</a>
+      <a class="btn" data-target="snacks.html">🍿 Snacks Express</a>
+    </nav>
+    <div class="grid">
+      <div class="card">
+        <h2>Plan 7 Días</h2>
+        <p>Toda la guía con pestañas, días 1–7 y la guía de emergencia.</p>
+        <a class="btn" data-target="plan.html">Abrir</a>
+      </div>
+      <div class="card">
+        <h2>Lista de Compras</h2>
+        <p>Checklist imprimible y táctil para marcar/limpiar.</p>
+        <a class="btn" data-target="lista.html">Abrir</a>
+      </div>
+      <div class="card">
+        <h2>Snacks Express</h2>
+        <p>14 snacks dulces y salados listos en 5 minutos.</p>
+        <a class="btn" data-target="snacks.html">Abrir</a>
+      </div>
+    </div>
+    <iframe id="viewer" title="Contenido"></iframe>
+  </main>
+  <div class="footer">© Keto Air Fryer 360° — PWA v1</div>
+  <script>
+    // Service Worker register
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./service-worker.js'); }
+    const viewer = document.getElementById('viewer');
+    function openTarget(href) { viewer.src = href; viewer.style.display = 'block';
+      document.querySelectorAll('nav .btn').forEach(b=>b.classList.toggle('active', b.dataset.target===href)); }
+    document.querySelectorAll('[data-target]').forEach(el=>{
+      el.addEventListener('click', (e)=>{ e.preventDefault(); openTarget(el.dataset.target); });
+    });
+    // Deep link support: ?p=plan|lista|snacks
+    const params = new URLSearchParams(location.search);
+    const p = params.get('p');
+    if (p && ['plan','lista','snacks'].includes(p)) openTarget(p + '.html');
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "Keto Air Fryer 360° — Kit PWA",
+  "short_name": "Keto AF 360",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e9f8ef",
+  "theme_color": "#68B684",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
